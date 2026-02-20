@@ -123,6 +123,40 @@ const LandingPage = () => {
             </div>
           ))}
         </div>
+        
+        {/* Featured Images Section */}
+        <div className="mt-16 grid md:grid-cols-3 gap-6">
+          <div className="relative h-64 rounded-xl overflow-hidden shadow-lg group">
+            <img 
+              src="https://images.unsplash.com/photo-1633504785850-018cae02cb47?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzR8MHwxfHNlYXJjaHwxfHxpbmRpYW4lMjBmb29kJTIwdGlmZmlufGVufDB8fHx8MTc3MTU3NjE3NHww&ixlib=rb-4.1.0&q=85"
+              alt="Traditional tiffin boxes"
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-6">
+              <p className="text-white font-semibold text-lg">Traditional Dabba Delivery</p>
+            </div>
+          </div>
+          <div className="relative h-64 rounded-xl overflow-hidden shadow-lg group">
+            <img 
+              src="https://images.unsplash.com/photo-1643474003664-42ad6632c039?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2OTF8MHwxfHNlYXJjaHwxfHxpbmRpYW4lMjB3b21hbiUyMGNvb2tpbmd8ZW58MHx8fHwxNzcxNTc2MjUxfDA&ixlib=rb-4.1.0&q=85"
+              alt="Home chef cooking"
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-6">
+              <p className="text-white font-semibold text-lg">Verified Home Chefs</p>
+            </div>
+          </div>
+          <div className="relative h-64 rounded-xl overflow-hidden shadow-lg group">
+            <img 
+              src="https://images.pexels.com/photos/13084520/pexels-photo-13084520.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+              alt="Fresh roti being made"
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-6">
+              <p className="text-white font-semibold text-lg">Authentic Home Cooking</p>
+            </div>
+          </div>
+        </div>
       </section>
 
       {/* How It Works */}
