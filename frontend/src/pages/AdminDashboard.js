@@ -251,7 +251,7 @@ const AdminDashboard = () => {
                                 value={newKitchenName}
                                 onChange={(e) => setNewKitchenName(e.target.value)}
                                 className="px-3 py-1 border border-gray-300 rounded"
-                                placeholder=\"New kitchen name\"
+                                placeholder="New kitchen name"
                                 data-testid={`input-kitchen-name-${chef.id}`}
                               />
                               <button
