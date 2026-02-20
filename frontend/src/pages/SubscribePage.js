@@ -122,7 +122,7 @@ const SubscribePage = () => {
                       onClick={() => handleDateChange({ target: { value: date } })}
                       className={`p-3 rounded-lg border-2 transition-all text-sm ${
                         selectedDates.includes(date)
-                          ? 'border-orange-600 bg-orange-50 text-orange-900 font-medium'
+                          ? 'border-teal-600 bg-teal-50 text-teal-900 font-medium'
                           : 'border-gray-200 hover:border-gray-300 text-gray-700'
                       }`}
                       data-testid={`date-${date}`}
@@ -152,7 +152,7 @@ const SubscribePage = () => {
                 <button
                   type="submit"
                   disabled={loading || selectedDates.length === 0}
-                  className="flex-1 py-3 bg-orange-600 text-white rounded-lg hover:bg-orange-700 font-medium disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="flex-1 py-3 bg-teal-600 text-white rounded-lg hover:bg-teal-700 font-medium disabled:opacity-50 disabled:cursor-not-allowed"
                   data-testid="submit-button"
                 >
                   {loading ? 'Creating...' : 'Confirm Subscription'}
