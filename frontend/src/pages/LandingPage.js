@@ -1,0 +1,175 @@
+import React from 'react';
+import { useNavigate } from 'react-router-dom';
+import { DabbaDreamsLogo } from '../components/Logo';
+import { ChefHat, Heart, Shield, Clock, Utensils, Users } from 'lucide-react';
+
+const LandingPage = () => {
+  const navigate = useNavigate();
+
+  const features = [
+    {
+      icon: <Heart className="w-8 h-8" />,
+      title: "Home-Style Meals",
+      description: "Authentic home-cooked food, made with love by verified home chefs"
+    },
+    {
+      icon: <Shield className="w-8 h-8" />,
+      title: "FSSAI Verified",
+      description: "All chefs are FSSAI-certified ensuring safety and hygiene"
+    },
+    {
+      icon: <Clock className="w-8 h-8" />,
+      title: "Subscription-Based",
+      description: "Subscribe to your favorite kitchens for hassle-free daily meals"
+    },
+    {
+      icon: <Utensils className="w-8 h-8" />,
+      title: "Free Trial",
+      description: "Try each meal category once for free before subscribing"
+    },
+    {
+      icon: <Users className="w-8 h-8" />,
+      title: "Community Driven",
+      description: "Support local home chefs while enjoying delicious meals"
+    },
+    {
+      icon: <ChefHat className="w-8 h-8" />,
+      title: "For Chefs",
+      description: "Cook from home, earn with dignity, and grow your business"
+    }
+  ];
+
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-orange-50 to-white">
+      {/* Header */}
+      <header className="bg-white shadow-sm">
+        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
+          <DabbaDreamsLogo size="default" />
+          <div className="flex gap-4">
+            <button
+              onClick={() => navigate('/login')}
+              className="px-6 py-2 text-orange-600 hover:text-orange-700 font-medium"
+              data-testid="login-button"
+            >
+              Login
+            </button>
+            <button
+              onClick={() => navigate('/register')}
+              className="px-6 py-2 bg-orange-600 text-white rounded-lg hover:bg-orange-700 font-medium"
+              data-testid="register-button"
+            >
+              Get Started
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Hero Section */}
+      <section className="container mx-auto px-4 py-20 text-center">
+        <h1 className="text-5xl md:text-6xl font-bold text-gray-900 mb-6">
+          Home-Style Meals,
+          <br />
+          <span className="text-orange-600">Delivered with Trust</span>
+        </h1>
+        <p className="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
+          Connect with verified home chefs in your area. Enjoy authentic, home-cooked meals through safe, subscription-based service.
+        </p>
+        <div className="flex gap-4 justify-center">
+          <button
+            onClick={() => navigate('/register')}
+            className="px-8 py-4 bg-orange-600 text-white rounded-lg hover:bg-orange-700 text-lg font-medium"
+            data-testid="hero-get-started"
+          >
+            Order Your First Meal
+          </button>
+          <button
+            onClick={() => navigate('/register?role=chef')}
+            className="px-8 py-4 bg-green-600 text-white rounded-lg hover:bg-green-700 text-lg font-medium"
+            data-testid="hero-become-chef"
+          >
+            Become a Chef Partner
+          </button>
+        </div>
+      </section>
+
+      {/* Features Section */}
+      <section className="container mx-auto px-4 py-16">
+        <h2 className="text-3xl font-bold text-center mb-12 text-gray-900">
+          Why Choose Dabba Dreams?
+        </h2>
+        <div className="grid md:grid-cols-3 gap-8">
+          {features.map((feature, index) => (
+            <div
+              key={index}
+              className="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition-shadow"
+              data-testid={`feature-${index}`}
+            >
+              <div className="text-orange-600 mb-4">{feature.icon}</div>
+              <h3 className="text-xl font-semibold mb-2 text-gray-900">{feature.title}</h3>
+              <p className="text-gray-600">{feature.description}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* How It Works */}
+      <section className="bg-orange-50 py-16">
+        <div className="container mx-auto px-4">
+          <h2 className="text-3xl font-bold text-center mb-12 text-gray-900">
+            How It Works
+          </h2>
+          <div className="grid md:grid-cols-4 gap-6">
+            <div className="text-center">
+              <div className="bg-orange-600 text-white w-12 h-12 rounded-full flex items-center justify-center text-xl font-bold mx-auto mb-4">1</div>
+              <h3 className="font-semibold mb-2">Browse Chefs</h3>
+              <p className="text-gray-600 text-sm">Choose from verified home chefs by meal type</p>
+            </div>
+            <div className="text-center">
+              <div className="bg-orange-600 text-white w-12 h-12 rounded-full flex items-center justify-center text-xl font-bold mx-auto mb-4">2</div>
+              <h3 className="font-semibold mb-2">Free Trial</h3>
+              <p className="text-gray-600 text-sm">Try one free meal from each category</p>
+            </div>
+            <div className="text-center">
+              <div className="bg-orange-600 text-white w-12 h-12 rounded-full flex items-center justify-center text-xl font-bold mx-auto mb-4">3</div>
+              <h3 className="font-semibold mb-2">Subscribe</h3>
+              <p className="text-gray-600 text-sm">Subscribe to your favorite kitchens for specific dates</p>
+            </div>
+            <div className="text-center">
+              <div className="bg-orange-600 text-white w-12 h-12 rounded-full flex items-center justify-center text-xl font-bold mx-auto mb-4">4</div>
+              <h3 className="font-semibold mb-2">Enjoy</h3>
+              <p className="text-gray-600 text-sm">Get fresh, homemade meals delivered daily</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="container mx-auto px-4 py-20 text-center">
+        <h2 className="text-4xl font-bold mb-6 text-gray-900">
+          Ready to Experience Home-Style Food?
+        </h2>
+        <p className="text-xl text-gray-600 mb-8">
+          Join thousands enjoying delicious, trustworthy meals
+        </p>
+        <button
+          onClick={() => navigate('/register')}
+          className="px-8 py-4 bg-orange-600 text-white rounded-lg hover:bg-orange-700 text-lg font-medium"
+          data-testid="cta-register"
+        >
+          Start Your Free Trial
+        </button>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-gray-900 text-white py-8">
+        <div className="container mx-auto px-4 text-center">
+          <DabbaDreamsLogo className="justify-center mb-4" />
+          <p className="text-gray-400">© 2025 Dabba Dreams. All rights reserved.</p>
+          <p className="text-gray-500 text-sm mt-2">Care with responsibility. Authenticity with standards.</p>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+export default LandingPage;
