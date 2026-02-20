@@ -215,28 +215,36 @@ const CustomerDashboard = () => {
                   {chefs.map((chef) => (
                     <div
                       key={chef.id}
-                      className="bg-white rounded-xl shadow-md p-6 hover:shadow-lg transition-shadow"
+                      className="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow"
                       data-testid={`chef-card-${chef.id}`}
                     >
-                      <div className="flex items-start justify-between mb-4">
-                        <div>
-                          <h4 className="text-lg font-bold text-gray-900">{chef.kitchen_name}</h4>
-                          <p className="text-sm text-gray-600">{chef.city}, {chef.state}</p>
-                        </div>
-                        <div className="bg-green-100 text-green-700 px-2 py-1 rounded-full text-xs font-medium">
-                          Online
+                      <div className="h-48 bg-gradient-to-r from-orange-400 to-orange-600 flex items-center justify-center">
+                        <div className="text-center text-white">
+                          <div className="text-5xl mb-2">👨‍🍳</div>
+                          <p className="text-xs opacity-90">FSSAI Verified</p>
                         </div>
                       </div>
-                      {chef.bio && <p className="text-sm text-gray-600 mb-4">{chef.bio}</p>}
-                      <div className="flex items-center justify-between">
-                        <span className="text-xs text-gray-500">FSSAI: {chef.fssai_number}</span>
-                        <button
-                          onClick={() => handleSubscribe(chef.id)}
-                          className="px-4 py-2 bg-orange-600 text-white rounded-lg hover:bg-orange-700 text-sm font-medium"
-                          data-testid={`subscribe-button-${chef.id}`}
-                        >
-                          Subscribe
-                        </button>
+                      <div className="p-6">
+                        <div className="flex items-start justify-between mb-4">
+                          <div>
+                            <h4 className="text-lg font-bold text-gray-900">{chef.kitchen_name}</h4>
+                            <p className="text-sm text-gray-600">{chef.city}, {chef.state}</p>
+                          </div>
+                          <div className="bg-green-100 text-green-700 px-2 py-1 rounded-full text-xs font-medium">
+                            Online
+                          </div>
+                        </div>
+                        {chef.bio && <p className="text-sm text-gray-600 mb-4 line-clamp-2">{chef.bio}</p>}
+                        <div className="flex items-center justify-between">
+                          <span className="text-xs text-gray-500">FSSAI: {chef.fssai_number}</span>
+                          <button
+                            onClick={() => handleSubscribe(chef.id)}
+                            className="px-4 py-2 bg-orange-600 text-white rounded-lg hover:bg-orange-700 text-sm font-medium"
+                            data-testid={`subscribe-button-${chef.id}`}
+                          >
+                            Subscribe
+                          </button>
+                        </div>
                       </div>
                     </div>
                   ))}
