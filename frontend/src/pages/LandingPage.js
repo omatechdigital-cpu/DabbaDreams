@@ -65,30 +65,43 @@ const LandingPage = () => {
       </header>
 
       {/* Hero Section */}
-      <section className="container mx-auto px-4 py-20 text-center">
-        <h1 className="text-5xl md:text-6xl font-bold text-gray-900 mb-6">
-          Home-Style Meals,
-          <br />
-          <span className="text-orange-600">Delivered with Trust</span>
-        </h1>
-        <p className="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
-          Connect with verified home chefs in your area. Enjoy authentic, home-cooked meals through safe, subscription-based service.
-        </p>
-        <div className="flex gap-4 justify-center">
-          <button
-            onClick={() => navigate('/register')}
-            className="px-8 py-4 bg-orange-600 text-white rounded-lg hover:bg-orange-700 text-lg font-medium"
-            data-testid="hero-get-started"
-          >
-            Order Your First Meal
-          </button>
-          <button
-            onClick={() => navigate('/register?role=chef')}
-            className="px-8 py-4 bg-green-600 text-white rounded-lg hover:bg-green-700 text-lg font-medium"
-            data-testid="hero-become-chef"
-          >
-            Become a Chef Partner
-          </button>
+      <section className="relative">
+        {/* Hero Background Image */}
+        <div className="absolute inset-0 h-[600px]">
+          <img 
+            src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NTJ8MHwxfHNlYXJjaHwxfHxob21lJTIwY29va2VkJTIwaW5kaWFufGVufDB8fHx8MTc3MTU3NjE3OHww&ixlib=rb-4.1.0&q=85"
+            alt="Traditional Indian thali"
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/70 to-black/50"></div>
+        </div>
+        
+        {/* Hero Content */}
+        <div className="relative container mx-auto px-4 py-32 text-center">
+          <h1 className="text-5xl md:text-6xl font-bold text-white mb-6">
+            Home-Style Meals,
+            <br />
+            <span className="text-orange-400">Delivered with Trust</span>
+          </h1>
+          <p className="text-xl text-gray-100 mb-8 max-w-2xl mx-auto">
+            Connect with verified home chefs in your area. Enjoy authentic, home-cooked meals through safe, subscription-based service.
+          </p>
+          <div className="flex gap-4 justify-center">
+            <button
+              onClick={() => navigate('/register')}
+              className="px-8 py-4 bg-orange-600 text-white rounded-lg hover:bg-orange-700 text-lg font-medium shadow-lg"
+              data-testid="hero-get-started"
+            >
+              Order Your First Meal
+            </button>
+            <button
+              onClick={() => navigate('/register?role=chef')}
+              className="px-8 py-4 bg-green-600 text-white rounded-lg hover:bg-green-700 text-lg font-medium shadow-lg"
+              data-testid="hero-become-chef"
+            >
+              Become a Chef Partner
+            </button>
+          </div>
         </div>
       </section>
 
