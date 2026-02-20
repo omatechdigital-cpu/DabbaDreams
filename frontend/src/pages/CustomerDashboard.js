@@ -122,7 +122,7 @@ const CustomerDashboard = () => {
             onClick={() => setActiveTab('browse')}
             className={`flex-1 py-3 px-4 rounded-lg font-medium transition-colors ${
               activeTab === 'browse'
-                ? 'bg-orange-600 text-white'
+                ? 'bg-teal-600 text-white'
                 : 'bg-transparent text-gray-700 hover:bg-gray-100'
             }`}
             data-testid="tab-browse"
@@ -134,7 +134,7 @@ const CustomerDashboard = () => {
             onClick={() => setActiveTab('subscriptions')}
             className={`flex-1 py-3 px-4 rounded-lg font-medium transition-colors ${
               activeTab === 'subscriptions'
-                ? 'bg-orange-600 text-white'
+                ? 'bg-teal-600 text-white'
                 : 'bg-transparent text-gray-700 hover:bg-gray-100'
             }`}
             data-testid="tab-subscriptions"
@@ -146,7 +146,7 @@ const CustomerDashboard = () => {
             onClick={() => setActiveTab('orders')}
             className={`flex-1 py-3 px-4 rounded-lg font-medium transition-colors ${
               activeTab === 'orders'
-                ? 'bg-orange-600 text-white'
+                ? 'bg-teal-600 text-white'
                 : 'bg-transparent text-gray-700 hover:bg-gray-100'
             }`}
             data-testid="tab-orders"
@@ -160,7 +160,7 @@ const CustomerDashboard = () => {
         {activeTab === 'browse' && (
           <div>
             {/* Free Trial Status */}
-            <div className="bg-gradient-to-r from-orange-500 to-orange-600 rounded-xl p-6 mb-6 text-white shadow-lg">
+            <div className="bg-gradient-to-r from-teal-500 to-teal-600 rounded-xl p-6 mb-6 text-white shadow-lg">
               <h2 className="text-2xl font-bold mb-4">Free Trial Status</h2>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 {mealTypes.map((meal) => (
@@ -183,7 +183,7 @@ const CustomerDashboard = () => {
                   onClick={() => setSelectedMealType(meal.value)}
                   className={`p-4 rounded-xl shadow-md transition-all ${
                     selectedMealType === meal.value
-                      ? 'bg-orange-600 text-white ring-4 ring-orange-200'
+                      ? 'bg-teal-600 text-white ring-4 ring-teal-200'
                       : 'bg-white text-gray-700 hover:shadow-lg'
                   }`}
                   data-testid={`meal-type-${meal.value}`}
@@ -218,7 +218,7 @@ const CustomerDashboard = () => {
                       className="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow"
                       data-testid={`chef-card-${chef.id}`}
                     >
-                      <div className="h-48 bg-gradient-to-r from-orange-400 to-orange-600 flex items-center justify-center">
+                      <div className="h-48 bg-gradient-to-r from-teal-400 to-teal-600 flex items-center justify-center">
                         <div className="text-center text-white">
                           <div className="text-5xl mb-2">👨‍🍳</div>
                           <p className="text-xs opacity-90">FSSAI Verified</p>
@@ -239,7 +239,7 @@ const CustomerDashboard = () => {
                           <span className="text-xs text-gray-500">FSSAI: {chef.fssai_number}</span>
                           <button
                             onClick={() => handleSubscribe(chef.id)}
-                            className="px-4 py-2 bg-orange-600 text-white rounded-lg hover:bg-orange-700 text-sm font-medium"
+                            className="px-4 py-2 bg-teal-600 text-white rounded-lg hover:bg-teal-700 text-sm font-medium"
                             data-testid={`subscribe-button-${chef.id}`}
                           >
                             Subscribe
