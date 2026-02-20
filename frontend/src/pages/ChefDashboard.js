@@ -268,32 +268,43 @@ const ChefDashboard = () => {
                 {dishes.map((dish) => (
                   <div
                     key={dish.id}
-                    className="bg-white rounded-xl shadow-md p-6 hover:shadow-lg transition-shadow"
+                    className="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow"
                     data-testid={`dish-${dish.id}`}
                   >
-                    <h4 className="text-lg font-bold text-gray-900 mb-2">{dish.name}</h4>
-                    {dish.description && (
-                      <p className="text-sm text-gray-600 mb-3">{dish.description}</p>
+                    {dish.image_url && (
+                      <div className="h-48 overflow-hidden">
+                        <img 
+                          src={dish.image_url} 
+                          alt={dish.name}
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
                     )}
-                    <div className="mb-3">
-                      <span className="text-2xl font-bold text-green-600">₹{dish.price}</span>
-                    </div>
-                    <div className="mb-3 flex flex-wrap gap-2">
-                      {dish.meal_types.map((type) => (
-                        <span key={type} className="px-2 py-1 bg-orange-100 text-orange-700 rounded text-xs font-medium">
-                          {type.replace('_', ' ')}
-                        </span>
-                      ))}
-                    </div>
-                    <div className="flex gap-2">
-                      <button
-                        onClick={() => handleDeleteDish(dish.id)}
-                        className="flex-1 px-3 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 text-sm font-medium flex items-center justify-center gap-1"
-                        data-testid={`delete-dish-${dish.id}`}
-                      >
-                        <Trash2 className="w-4 h-4" />
-                        Delete
-                      </button>
+                    <div className="p-6">
+                      <h4 className="text-lg font-bold text-gray-900 mb-2">{dish.name}</h4>
+                      {dish.description && (
+                        <p className="text-sm text-gray-600 mb-3">{dish.description}</p>
+                      )}
+                      <div className="mb-3">
+                        <span className="text-2xl font-bold text-green-600">₹{dish.price}</span>
+                      </div>
+                      <div className="mb-3 flex flex-wrap gap-2">
+                        {dish.meal_types.map((type) => (
+                          <span key={type} className="px-2 py-1 bg-orange-100 text-orange-700 rounded text-xs font-medium">
+                            {type.replace('_', ' ')}
+                          </span>
+                        ))}
+                      </div>
+                      <div className="flex gap-2">
+                        <button
+                          onClick={() => handleDeleteDish(dish.id)}
+                          className="flex-1 px-3 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 text-sm font-medium flex items-center justify-center gap-1"
+                          data-testid={`delete-dish-${dish.id}`}
+                        >
+                          <Trash2 className="w-4 h-4" />
+                          Delete
+                        </button>
+                      </div>
                     </div>
                   </div>
                 ))}
