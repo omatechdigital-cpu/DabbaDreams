@@ -272,7 +272,7 @@ const AdminDashboard = () => {
                             </div>
                           ) : (
                             <>
-                              <h4 className="text-xl font-bold text-gray-900\">{chef.kitchen_name}</h4>
+                              <h4 className="text-xl font-bold text-gray-900">{chef.kitchen_name}</h4>
                               <button
                                 onClick={() => {
                                   setEditingKitchen(chef.id);
